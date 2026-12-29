@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 100,
+    "VersionName": "1.0.0",
+    "FriendlyName": "ArcEdge",
+    "Description": "Continuous blade contact against moving gameplay capsules.",
+    "Category": "Gameplay",
+    "EnabledByDefault": false,
+    "CanContainContent": false,
+    "Modules": [
+        {
+            "Name": "ArcEdge",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

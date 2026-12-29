@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 100,
+    "VersionName": "1.0.0",
+    "FriendlyName": "ArcSight",
+    "Description": "Collision-aware orbit camera with predictive shoulders and controlled recovery.",
+    "Category": "Gameplay",
+    "EnabledByDefault": false,
+    "CanContainContent": false,
+    "Modules": [
+        {
+            "Name": "ArcSight",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

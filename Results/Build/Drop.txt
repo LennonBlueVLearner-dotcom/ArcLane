@@ -1,0 +1,35 @@
+ArcLane UE 5.9 Win64 Development  |  isolated Blueprint project
+ArcLane-UE59-Blueprints-Win64.zip  e63e8f440027dc017fb3889e999b5faad51f8786db134fb6789262679826552b
+
+Before restoring EnabledByDefault=false
+Cook and archive succeeded, no build step
+Plugin 'ArcEdge' failed to load because module 'ArcEdge' could not be found.
+
+EnabledByDefault=false, both plugins enabled in ArcDrop.uproject
+No project Source folder. UE generated a temporary target.
+[11/41] Compile [x64] ArcEdgeComponent.cpp [NoUba]
+[15/41] Compile [x64] ArcSightComponent.cpp [NoUba]
+[30/41] Compile [x64] ArcEdgeComponent.cpp [NoUba]
+[38/41] Compile [x64] ArcSightComponent.cpp [NoUba]
+[40/41] Link [x64] ArcDrop.exe [NoUba]
+LogCook: Display: Cooked packages 543 Packages Remain 0 Total 543
+LogInit: Display: Success - 0 error(s), 1 warning(s)
+BUILD SUCCESSFUL
+
+Editor -game -NullRHI
+Calls: DisconnectView -> ConnectView -> OpenWindow -> SampleWindow -> SampleWindow -> CloseWindow
+Edge.bActive = True
+Edge.LastStep = (Tested=1,DistanceChecks=1,Occluded=0,Unresolved=0,Reseeded=0,bDiscontinuity=False)
+Edge.LastStep = (Tested=0,DistanceChecks=0,Occluded=0,Unresolved=0,Reseeded=0,bDiscontinuity=False)
+Edge.bActive = False
+Sight.FollowView = (Location=(X=-430.000000,Y=0.000000,Z=115.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),Distance=430.000000,YawOffset=0.000000,PitchOffset=0.000000,Candidate=0,Queries=9,bCut=False,bUnsafe=False,bFocusBlocked=False)
+PASS
+
+Packaged -game -NullRHI
+Calls: DisconnectView -> ConnectView -> OpenWindow -> SampleWindow -> SampleWindow -> CloseWindow
+Edge.bActive = True
+Edge.LastStep = (Tested=1,DistanceChecks=1,Occluded=0,Unresolved=0,Reseeded=0,bDiscontinuity=False)
+Edge.LastStep = (Tested=0,DistanceChecks=0,Occluded=0,Unresolved=0,Reseeded=0,bDiscontinuity=False)
+Edge.bActive = False
+Sight.FollowView = (Location=(X=-430.000000,Y=0.000000,Z=115.000000),Rotation=(Pitch=0.000000,Yaw=0.000000,Roll=0.000000),Distance=430.000000,YawOffset=0.000000,PitchOffset=0.000000,Candidate=0,Queries=9,bCut=False,bUnsafe=False,bFocusBlocked=False)
+PASS

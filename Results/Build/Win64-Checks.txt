@@ -1,0 +1,13 @@
+ARCLANE_START test=1 shots=0 record=0 walls=32
+ARCLANE_SWING mode=1 continuous=1 sampled=1
+ARCLANE_INPUT failures=0
+ARCLANE_CAMERA safety=0
+ARCLANE_EDGE hz=10 tp=363 fp=0 fn=0 pose=25 chords=187 unresolved=0
+ARCLANE_EDGE hz=15 tp=363 fp=0 fn=0 pose=25 chords=253 unresolved=0
+ARCLANE_EDGE hz=30 tp=363 fp=0 fn=0 pose=75 chords=363 unresolved=0
+ARCLANE_EDGE hz=60 tp=363 fp=0 fn=0 pose=169 chords=363 unresolved=0
+ARCLANE_EDGE hz=120 tp=363 fp=0 fn=0 pose=289 chords=363 unresolved=0
+ARCLANE_FUZZ refHits=581 missed=0 outside=0 capped=0
+ARCLANE_SWING mode=3 continuous=3 sampled=1
+ARCLANE_CHECKS assertions=11456 failures=0
+ARCLANE_DONE

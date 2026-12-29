@@ -1,0 +1,8 @@
+Metadata set : rhiname="D3D11_ES31"
+Metadata set : shaderplatform="PCD3D_ES3_1"
+ARCLANE_START test=0 shots=1 record=0 walls=32
+ARCLANE_SWING mode=1 continuous=1 sampled=1
+ARCLANE_SWING mode=1 continuous=1 sampled=1
+ARCLANE_SWING mode=1 continuous=1 sampled=1
+ARCLANE_SWING mode=3 continuous=3 sampled=1
+ARCLANE_DONE

@@ -1,0 +1,8 @@
+LogCook: Display: Cooked packages 541 Packages Remain 0 Total 541
+LogInit: Display: Success - 0 error(s), 1 warning(s)
+Took 29.21s to run UnrealEditor-Cmd.exe, ExitCode=0
+Took 1.56s to run UnrealPak.exe, ExitCode=0
+Took 1.46s to run UnrealPak.exe, ExitCode=0
+BuildCookRun time: 35.97 s
+BUILD SUCCESSFUL
+AutomationTool exiting with ExitCode=0 (Success)

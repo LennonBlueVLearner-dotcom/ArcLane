@@ -1,0 +1,8 @@
+ARCKIT_SAVED BP_ArcSightCharacter status=3
+ARCKIT_SAVED BP_ArcBlade status=3
+ARCKIT_OK Generate
+ARCKIT_CAMERA location=X=-430.000 Y=0.000 Z=115.000 disconnected=1
+ARCKIT_BLADE hits=1 repeat=0 closed=1
+ARCKIT_OK Check
+ARCKIT_PORTABLE ArcSight BP_ArcSightCharacter_C connect_view,disconnect_view
+ARCKIT_PORTABLE ArcEdge BP_ArcBlade_C open_window,sample_window,close_window

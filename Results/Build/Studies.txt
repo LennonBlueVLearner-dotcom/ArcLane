@@ -1,0 +1,4 @@
+ARCKIT_SECTORS trials=29 targets_per_trial=1260 expected_behavior=1
+ARCKIT_STRESS camera=5031 cuts=5 problems=0
+ARCKIT_FIELD scenes=24 samples=10052 problems=0
+ARCKIT_OK Stress

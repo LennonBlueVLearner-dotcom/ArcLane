@@ -1,0 +1,7 @@
+ArcEdge Win64  UE 5.9.0  BuildId 61469031
+BuildPlugin -StrictIncludes -TargetPlatforms=Win64
+BUILD SUCCESSFUL
+Development MSVC 14.44.35230 3 objects
+Shipping MSVC 14.44.35230 3 objects
+ARCLANE_PLUGIN_OK ArcEdge 3.0
+Distribution descriptor restored EnabledByDefault=false

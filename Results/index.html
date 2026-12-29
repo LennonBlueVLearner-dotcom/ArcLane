@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朱廊试剑 | ArcLane</title>
+<style>
+:root{--paper:#f6f1e8;--ink:#192831;--moss:#03695d;--rust:#ae3e23;--line:#19283125;--dim:#4d5c5f}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI",sans-serif;font-size:16px;line-height:1.75}
+main,header,footer{width:min(1160px,91%);margin:auto}a{color:inherit;text-underline-offset:.3em}header,nav,.row,.legend,.stage,footer{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}header,footer{justify-content:space-between;padding:1.4rem 0}
+header b{letter-spacing:3px}nav{gap:1.6rem;font-size:14px}header a{text-decoration:none}a:hover{color:var(--rust)}
+.hero{display:grid;grid-template-columns:35fr 65fr;align-items:center;margin-top:2.8rem;gap:2rem}
+h1,h2{font-family:Georgia,"Songti SC",SimSun,serif;font-weight:bold;line-height:1.15;margin:1rem 0;letter-spacing:.01em}
+h1{font-size:clamp(44px,5.5vw,76px)}h2{font-size:clamp(30px,4vw,48px)}
+.eyebrow,small,button,select,footer{font-size:14px;line-height:1.6}
+.eyebrow{color:var(--rust);font-weight:700;letter-spacing:2px}.badge{background:var(--rust);padding:6px 8px;color:#fff4d5;font-family:serif}
+.hero p{max-width:350px}figure{margin:0}figure img,video{width:100%;height:auto;display:block}p,small,figcaption,footer{color:var(--dim)}figcaption{font-size:13px;margin:.65rem 0}
+section{border-top:1px solid var(--ink);padding:2.6rem 0;margin:3rem auto 0}
+.row{justify-content:space-between;align-items:end}.stage{padding:1rem 0;align-items:stretch}.stage>div{flex:1;min-width:min(270px,100%)}
+.legend{font-weight:600;margin:1.4rem 0 1rem;justify-content:space-between;gap:.5rem}
+.new{color:var(--moss)}.old{color:var(--rust)}strong{font-size:1.35em;font-variant-numeric:tabular-nums}
+button,select{font-family:inherit;color:var(--ink);border:1px solid #19283163;padding:.38rem .89rem;background:transparent;cursor:pointer;border-radius:2px}
+button[aria-pressed=true],button:hover{background:var(--ink);color:var(--paper)}
+.buttons{display:flex;flex-wrap:wrap;gap:.6rem}.chart{background:#fffaf2;padding:1.2rem 1rem;margin-top:1.3rem}
+canvas{width:100%;height:230px;display:block}input[type=range]{width:100%;accent-color:var(--moss);cursor:ew-resize;margin:0}
+#compare{position:relative;aspect-ratio:16/9;overflow:hidden;background:#151e22;--pos:50%}
+#compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#compare img:nth-child(2){clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#compare i{position:absolute;left:var(--pos);background:white;width:2px;top:0;bottom:0;pointer-events:none}
+#compare input{position:absolute;inset:0;height:100%;opacity:0}#compare:focus-within{outline:3px solid #0b7968}
+#compare i:before{content:"↔";display:grid;place-items:center;border-radius:50%;color:var(--ink);width:2.5rem;height:2.5rem;background:var(--paper);position:absolute;top:50%;transform:translate(-50%,-50%)}
+.bar{height:.75rem;background:#19283110;margin:.4rem 0 .15rem}.bar span{display:block;height:100%;background:var(--rust);transition:width .2s}.bar .arc{background:var(--moss)}
+.method{margin:1.2rem 0}.method b{float:right;font-variant-numeric:tabular-nums}
+#hit{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.note{border-left:3px solid var(--rust);padding-left:1rem;margin-top:1.4rem}.links{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2rem}
+@media(max-width:800px){.hero,#hit{display:block}.hero{margin-top:1rem}.hero p{max-width:none}.hero figure{margin-top:1.6rem}#hit figure{margin:1rem 0}section{padding:2rem 0 1rem;margin-top:2rem}nav{gap:1rem}button{padding:.34rem .63rem}.legend{font-size:13px}header{gap:.5rem}.chart{padding:.7rem}.stage{gap:.5rem}}
+.fan-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:2rem;align-items:center}
+#fan{height:auto;aspect-ratio:1.74}
+#fanbox{padding:1.5rem}#fanbox h3{margin:0}#fanbox .row{align-items:center;margin-bottom:1rem}
+#fanbox p{font-size:14px}#radialRows>div{display:flex;justify-content:space-between;padding:.25rem .1rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media(max-width:800px){.fan-grid{display:block}#fanbox{padding:.85rem}#fanlabel{display:inline-block;margin-top:.9rem}#fan{margin:.7rem 0}}
+.timing-row{display:grid;grid-template-columns:4em minmax(0,1fr) 10em;align-items:center;gap:1em;font-variant-numeric:tabular-nums;font-size:14px;padding:.54em 0;border-top:1px solid var(--line)}
+.timing-row .railline{height:7px;display:block;background:var(--moss)}.timing-row .baseline{background:var(--rust);margin-bottom:3px}.timing-row .val{text-align:right}.timing-row .val b{display:inline-block;min-width:4em}
+#timing-card .legend{margin-top:.1rem}
+@media(max-width:560px){.timing-row{grid-template-columns:3.6em minmax(0,1fr) 7.6em;gap:.4em;font-size:13px}.timing-row .val b{min-width:3.6em}#workload{max-width:85vw}}
+</style>
+<header><b><span class="badge">朱廊</span>　ARCLANE</b><nav><a href="#play">演示</a><a href="#camera">镜头</a><a href="#edge">刀刃</a><a href="#cost">耗时</a><a href="../Docs/Integration.md">接入说明 ↗</a></nav></header>
+<main>
+<div class="hero"><div><div class="eyebrow">UE 5.9　/　WIN64</div><h1>朱廊试剑</h1><p>柱子从身后掠过，镜头要退到哪里？剑尖从两帧之间挥过，谁该受到伤害？在同一座训练场里复现两种情况。</p>
+<div class="links"><a href="#camera">检查相机轨迹 ↓</a><a href="#edge">查看命中数 ↓</a></div></div>
+<figure><img src="Frames/court.png" alt="UE 训练场实拍，青衣剑客在回廊里挥刀"><figcaption>训练场实拍　·　角色、场景、刀光都由演示工程实时生成</figcaption></figure></div>
+<section id="play"><div class="eyebrow">REPLAY　/　同输入回放</div><h2>看一遍实际效果</h2>
+<video src="Comparison.mp4" controls playsinline muted preload="metadata" poster="Frames/court.png"></video>
+<p>无声演示。左右两侧使用相同的运动输入和固定时间步。镜头试验对比原生弹簧臂与 ArcSight，挥刀试验对比逐帧采样与 ArcEdge。</p></section>
+<section id="camera"><div class="eyebrow">01　/　ARC SIGHT</div><div class="row"><h2>六秒钟的镜头轨迹</h2><label>采样频率　<select id="hz" aria-label="镜头采样频率"><option>15</option><option>30</option><option selected>60</option><option>120</option></select> Hz</label></div>
+<p>选择路线，拖动曲线下方的滑块，检查每一帧的相机臂长。曲线由 UE 碰撞场中的实测位置计算。最大单帧位移同时包含角色运动、机位转向和伸缩。</p>
+<div class="buttons" id="trials"></div>
+<div class="chart">
+<div class="legend"><span class="old">原生弹簧臂　<strong id="na"></strong></span><span id="clock"></span><span class="new">ArcSight　<strong id="ar"></strong></span></div>
+<canvas aria-label="臂长对比曲线，横轴是秒，纵轴是厘米" id="plot"></canvas>
+<input type="range" aria-label="曲线时间" id="time" min="0" max="360" value="180">
+<div class="stage"><div>原生最大单帧位移　<strong id="peakA" class="old"></strong></div><div>ArcSight 最大单帧位移　<strong id="peakB" class="new"></strong></div></div>
+</div><p id="desc"></p>
+<div class="row"><h3>同一帧里的角色大小</h3><div class="buttons" id="pairs"></div></div>
+<figure><div id="compare"><img id="right" alt="ArcSight 实拍"><img id="left" alt="原生弹簧臂实拍"><i></i><input aria-label="拖动比较两种镜头" id="split" type="range" min="0" max="100" value="50"></div>
+<figcaption>左边为原生弹簧臂，右边为 ArcSight。拖动中线比较同一时刻的两种取景。门板移开时，原生臂直接伸回，ArcSight 逐步回到原长。上方滑块单独控制曲线。</figcaption></figure>
+<div class="row"><h3>换到 24 个新布局，改善还在吗？</h3><div class="buttons" id="metrics"></div></div>
+<p>每个布局回放八秒，随机改变障碍尺寸、镜头转速和更新间隔。下面每列是一个布局，纵轴是一步位移。P95 是从小到大排列后位于 95% 处的一步位移，用来查看较大但不一定最极端的变化。</p>
+<div class="chart">
+<div class="legend"><span class="old">原生弹簧臂　<strong id="fieldA"></strong></span><b id="sceneName"></b><span class="new">ArcSight　<strong id="fieldB"></strong></span></div>
+<canvas id="field" aria-label="二十四个独立布局的单步位移对比，横轴为布局编号，纵轴为厘米"></canvas>
+<input id="scene" type="range" aria-label="独立布局编号" min="0" max="23" value="20">
+<div class="row"><p id="fieldCue"></p><b id="fieldWins"></b></div>
+</div>
+<p class="note">每个布局的最大一步都有所下降，但有一组的 P95 更高。带移动门和长帧的布局还触发过 3 次切镜。<a href="Studies/field-summary.csv">下载逐布局数据</a></p></section>
+<section id="edge"><div class="eyebrow">02　/　ARC EDGE</div><div class="row"><h2>刀锋划过的 133 毫秒</h2><label>采样频率　<select id="rate" aria-label="近战采样频率"><option>10</option><option selected>15</option><option>30</option><option>60</option><option>120</option></select> Hz</label></div>
+<div id="hit"><div><p>已知会命中 363 个位置，另有 242 个位置应当落空。改变采样频率，观察漏判和误判怎样变化。</p><div id="counts"></div></div>
+<figure><img src="Frames/blade.png" alt="低频采样的三名训练目标"><figcaption>同一刀扫过三名守卫，连续检测命中 3 人，逐帧命中 1 人。统计条来自另一次薄目标扫描。</figcaption></figure></div>
+<div class="chart" id="fanbox">
+<div class="row"><h3>刀刃漏掉了哪些位置</h3><div class="buttons" id="methods"></div></div>
+<div class="fan-grid">
+<div><canvas id="fan" aria-label="由五圈共六百零五个测试位置绘制的命中分布"></canvas>
+<label for="angle">检查方向　<b id="degrees">0°</b></label>
+<input id="angle" type="range" min="-60" max="60" step="1" value="0" aria-label="检查刀刃相对角度"></div>
+<div><b id="fanlabel"></b><p>五圈圆弧是实测目标。浅线标出采样时的刀向，深线指向所选角度。拖动滑块查看同一方向的五个位置。</p><div id="radialRows"></div>
+<p id="fanNote"></p></div></div></div>
+<p class="note">这组刀刃在 60–182 cm 的半径范围内旋转 152°，目标半径仅 6 cm。数字适合比较这些特定算法与测试条件，不能当作其他游戏的命中率。</p>
+</section>
+<section id="cost"><div class="eyebrow">03　/　CPU</div>
+<div class="row"><h2>同一个测试跑七次</h2>
+<label>测试项　<select id="workload" aria-label="耗时测试项目">
+<optgroup label="镜头 · 60 Hz">
+<option value="sight2">立柱折返</option><option value="sight4">移动门</option><option value="sight5">横穿立柱</option><option value="sight6">矮墙</option><option value="sight7">快速转向</option><option value="sight8">连续墙面</option><option value="sight9">空场</option></optgroup>
+<optgroup label="近战 · 64° 扫击"><option value="edge8">8 个受击代理</option><option value="edge32">32 个受击代理</option><option value="edge128">128 个受击代理</option></optgroup></select></label></div>
+<p id="timing-scope"></p>
+<div class="chart" id="timing-card">
+<div class="legend" id="timing-median"></div>
+<div id="timing-rows"></div>
+<small>每行对应一次独立启动。条长按当前测试项的最大值归一化，数字单位为微秒。上方加粗数值是 7 个 P95 的中位数。</small>
+</div>
+<p class="note">Win64 Development 打包版，关闭渲染。系统负载和调度会影响结果，尤其是耗时很短的调用。<a href="Timing/p95.csv">查看每次的 P95</a>　<a href="Timing/timings.csv">原始采样</a></p>
+<div class="links"><a href="../README.md">运行与按键</a><a href="../Docs/Research.md">开发背景</a><a href="../Docs/Validation.md">实验与限制</a><a href="Tests/camera.csv">镜头原始数据</a><a href="Tests/edge.csv">刀刃原始数据</a></div></section>
+</main>
+<footer><span>ArcLane　·　Unreal Engine 5.9.0</span><a href="#">回到顶部 ↑</a></footer>
+<script src="measurements.js"></script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const routes=[
+[2,'立柱折返','角色接近柱子后折返。镜头可以提前向同一侧让开，人物大小随之稳定。'],
+[4,'移动门','角色静止，门板从镜头和角色之间穿过。相机会根据前几帧门板的平移做短距离预测。'],
+[5,'横穿立柱','从柱子的一侧走到另一侧。路径无法贯穿柱体，此时应当让相机适度收近。'],
+[6,'矮墙','在侧移路线中经过低矮遮挡物，观察越过墙顶的抬升机位。'],
+[7,'快速转向','角色原地大角度转身。输入本身就会造成相机移动，因此要同时查看臂长和位移。'],
+[8,'连续墙面','大面积障碍没有可行的绕行空间。此时仍需收近相机，不能承诺维持原臂长。'],
+[9,'空场','在没有障碍的位置平移。两条曲线应当重合，绿线可能完全遮住橙线。']
+];
+let route=2;
+function options(el,items,fn){
+ const btns=items.map(([val,label,copy])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{for(const x of btns)x.setAttribute('aria-pressed',String(x===b));fn(val,copy)};el.append(b);return b});btns[0].click();
+}
+function graph(){
+ const hz=+$('hz').value,d=samples[route+'-'+hz],el=$('time'),pos=el.value/el.max;
+ el.max=d[0].length-1;el.value=Math.round(pos*el.max);const i=+el.value;
+ const cm=v=>v.toFixed(1)+' cm';
+ $('na').textContent=cm(d[0][i]);$('ar').textContent=cm(d[1][i]);
+ $('clock').textContent=(i/hz).toFixed(2)+' s';$('peakA').textContent=cm(Math.max(...d[2]));$('peakB').textContent=cm(Math.max(...d[3]));
+ const c=$('plot'),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;c.width=w*r;c.height=h*r;
+ const g=c.getContext('2d');g.scale(r,r);g.lineJoin='round';g.lineCap='round';g.font='12px Segoe UI, sans-serif';
+ const x=j=>36+(w-54)*j/el.max,y=a=>h-25-(h-41)*a/450;
+ for(const a of [0,100,200,300,430]){g.fillStyle='#526267';g.fillText(a,3,y(a)+4);g.fillStyle='#dcdcd6';g.fillRect(36,y(a),w-52,1)}
+ for(let j=0;j<7;j++){g.fillStyle='#526267';g.fillText(j+' s',x(j*hz)-6,h-5)}
+ for(let b=0;b<2;b++){
+  g.beginPath();g.strokeStyle=g.fillStyle=['#ae3e23','#03695d'][b];g.lineWidth=2.4;
+  d[b].forEach((a,j)=>j?g.lineTo(x(j),y(a)):g.moveTo(x(j),y(a)));g.stroke();
+  g.beginPath();g.arc(x(i),y(d[b][i]),4,0,Math.PI*2);g.fill()
+ }
+ g.fillStyle='#172a3270';g.fillRect(x(i),6,1,h-30);
+}
+options($('trials'),routes,(n,copy)=>{route=n;$('desc').textContent=copy;graph()});
+options($('pairs'),[[361,'立柱'],[812,'门板移开后']],n=>{$('left').src='Frames/native'+n+'.png';$('right').src='Frames/sight'+n+'.png'});
+$('split').oninput=()=>{$('compare').style.setProperty('--pos',$('split').value+'%')};
+$('hz').onchange=$('time').oninput=graph;addEventListener('resize',graph);
+function hits(){
+ const d=blades[$('rate').value];
+ $('counts').innerHTML=[['pose','逐帧检测刀段'],['chords','九点直线扫掠'],['arc','ArcEdge 连续短弧']].map(([k,label])=>{
+ const [tp,fn,fp]=d[k];return '<div class="method"><b>'+tp+' / 363</b>'+label+'<div class="bar"><span class="'+k+'" style="width:'+tp/3.63+'%"></span></div><small>漏判 '+fn+'　误判 '+fp+'</small></div>'
+ }).join('')
+}
+let metric=0;
+function fieldPlot(){
+ const z=+$('scene').value, a=metric?7:5,b=a+1;
+ const el=$('field'),w=el.clientWidth,h=el.clientHeight,r=devicePixelRatio||1;
+ el.width=w*r;el.height=h*r;const g=el.getContext('2d');g.scale(r,r);
+ const x=j=>36+(w-50)*(j+.5)/24,top=Math.ceil(Math.max(...fieldStats.map(v=>Math.max(v[a],v[b])))/40)*40;
+ const y=v=>h-25-(h-42)*v/top;
+ g.font='12px Segoe UI, sans-serif';
+ g.fillStyle='#ede6da';g.fillRect(x(z)-(w-50)/48,4,(w-50)/24,h-23);
+ for(let j=0;j<=4;j++){g.fillStyle='#526267';g.fillText(top*j/4,3,y(top*j/4)+4);g.fillStyle='#deddd8';g.fillRect(36,y(top*j/4),w-52,1)}
+ fieldStats.forEach((v,i)=>{
+   const x0=x(i);g.fillStyle='#526267';if(w>675||i%3===0)g.fillText(String(i),x0-(i<10?3:7),h-5);
+   g.lineWidth=i===z?2.5:1.3;g.strokeStyle=i===z?'#283b45':'#a3aaab';
+   g.beginPath();g.moveTo(x0,y(v[a]));g.lineTo(x0,y(v[b]));g.stroke();
+   for(const [k,color] of [[a,'#ae3e23'],[b,'#03695d']]){g.fillStyle=color;g.beginPath();g.arc(x0,y(v[k]),i===z?5:(w>660?3.7:2.8),0,Math.PI*2);g.fill()}
+ });
+ const v=fieldStats[z];$('sceneName').textContent='布局 '+String(z).padStart(2,'0');
+ $('fieldA').textContent=v[a].toFixed(2)+' cm';$('fieldB').textContent=v[b].toFixed(2)+' cm';
+ $('fieldCue').textContent=(v[1]?'有移动门':'静态障碍')+'　·　'+v[4]+' 个长帧　·　'+v[11]+' 次切镜';
+ $('fieldWins').textContent=fieldStats.filter(o=>o[b]<o[a]).length+' / 24 个布局的'+(metric?' P95 ':'最大一步')+'降低';
+}
+options($('metrics'),[[0,'最大一步'],[1,'P95 位移']],v=>{metric=v;fieldPlot()});
+$('scene').oninput=fieldPlot;addEventListener('resize',fieldPlot);
+let method='pose';
+function drawFan(){
+ const hz=+$('rate').value,t=+$('angle').value;
+ const a=radial[hz][method],radii=[36,80,142,181,205],colors=['#a1abad','#7d3981','#b6421e','#006d62'],words=['正确落空','误判','漏判','命中'];
+ const c=$('fan'),w=c.clientWidth,h=c.clientHeight,r=devicePixelRatio||1;
+ c.width=w*r;c.height=h*r;
+ const g=c.getContext('2d');g.scale(r,r);
+ const s=Math.min((w-20)/376,(h-18)/212),ox=w/2,oy=h-12;
+ const xy=(ang,radius)=>[ox+Math.sin(ang*Math.PI/180)*s*radius,oy-Math.cos(ang*Math.PI/180)*s*radius];
+ function line(ang,lo,hi,color,width){
+   g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(...xy(ang,lo));g.lineTo(...xy(ang,hi));g.stroke()
+ }
+ for(let i=0;i<=Math.ceil(hz/7.5);i++)line(-76+152*Math.min(1,i*7.5/hz),60,182,'#dfd7bd',Math.max(2,s*3.5));
+ line(t,0,211,'#192831',1.6);
+ function dot(pos,radius,color){g.fillStyle=color;g.beginPath();g.arc(...pos,radius,0,Math.PI*2);g.fill()}
+ for(let j=-60;j<=60;j++)for(let k=0;k<5;k++){
+    const code=+a[(j+60)*5+k];dot(xy(j,radii[k]),Math.max(1.1,Math.min(2.15,s*radii[k]*.0073)),colors[code]);
+ }
+ dot([ox,oy],4,'#192831');
+ $('radialRows').innerHTML=radii.map((dist,k)=>{
+    const code=+a[(t+60)*5+k];dot(xy(t,dist),5,'#fffaf2');dot(xy(t,dist),3.5,colors[code]);
+    return '<div><span>'+dist+' cm</span><b style="color:'+(code?colors[code]:'#515d60')+'">'+words[code]+'</b></div>'
+ }).join('');
+ $('degrees').textContent=t+'°';
+ $('fanlabel').textContent=hz+' Hz　·　'+({pose:'当前帧完整刀段',chords:'沿刀刃九点连弦',arc:'ArcEdge 连续短弧'})[method];
+ $('fanNote').textContent='青绿为命中，橙红为漏判，紫色为误判，灰色为正确落空。'+(method==='chords'&&hz===10?'这一次，直线扫掠穿进了不该命中的内圈。':'试试 10 Hz 和九点连弦，观察内圈。');
+}
+options($('methods'),[['pose','逐帧刀段'],['chords','九点连弦'],['arc','ArcEdge']],v=>{method=v;drawFan()});
+$('angle').oninput=drawFan;addEventListener('resize',drawFan);
+$('rate').onchange=()=>{hits();drawFan()};hits();
+function drawTiming(){
+ const key=$('workload').value,primary=timings[key],secondary=timings[key.replace('sight','native')];
+ const cam=key.startsWith('sight'),other=cam?secondary:null;
+ const cap=Math.max(...primary,...(other||[])),f=x=>x.toFixed(1);
+ const mid=a=>f([...a].sort((x,y)=>x-y)[3]);
+ $('timing-scope').textContent=cam?'每次运行取这条路线的 361 个采样。对原生弹簧臂与 ArcSight 分别统计单次求解的第 95 百分位耗时。':'每次运行先预热 32 次，再统计 512 个攻击窗的第 95 百分位耗时。含建立历史、一次扫击、排序、掩体检测和关闭，不含目标搜集、动画和伤害。';
+ const label=(cls,title,a)=>'<span class="'+cls+'">'+title+'　<strong>'+mid(a)+'</strong> µs</span>';
+ $('timing-median').innerHTML=(cam?label('old','原生弹簧臂',other):'')+label('new',cam?'ArcSight':'ArcEdge',primary);
+ const bar=(v,c)=>'<i class="railline '+c+'" style="width:'+100*v/cap+'%"></i>';
+ const cell=(v,c,n)=>'<b class="'+c+'" title="'+n+'">'+f(v)+'</b>';
+ $('timing-rows').innerHTML=primary.map((v,i)=>'<div class="timing-row"><span>第 '+(i+1)+' 次</span><div>'+
+     (cam?bar(other[i],'baseline'):'')+bar(v,'')+'</div><div class="val">'+(cam?cell(other[i],'old','原生弹簧臂'):'')+
+     cell(v,'new',cam?'ArcSight':'ArcEdge')+'</div></div>').join('');
+}
+$('workload').onchange=drawTiming;drawTiming();
+</script>
+</html>

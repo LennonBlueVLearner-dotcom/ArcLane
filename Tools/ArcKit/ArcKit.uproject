@@ -1,0 +1,11 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Modules": [
+        {"Name":"ArcKit","Type":"Editor","LoadingPhase":"Default"}
+    ],
+    "Plugins": [
+        {"Name":"ArcSight","Enabled":true},
+        {"Name":"ArcEdge","Enabled":true}
+    ]
+}
